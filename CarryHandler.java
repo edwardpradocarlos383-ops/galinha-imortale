@@ -83,7 +83,7 @@ public final class CarryHandler {
     private static void pickUp(ServerPlayer player, Chicken chicken) {
         chicken.getNavigation().stop();
         chicken.setNoAi(true);   // enquanto está nos braços ela não tenta andar sozinha
-        if (!chicken.startRiding(player, true)) {
+       if (!chicken.startRiding(player, true, true)) {
             chicken.setNoAi(false);
             return;
         }
