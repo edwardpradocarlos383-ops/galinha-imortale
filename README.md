@@ -1,4 +1,4 @@
-# Galinha Imortal (Fabric, Minecraft Java 1.21.1)
+# Galinha Imortal (Fabric, Minecraft Java 1.21.11)
 
 ## Comandos
 | Comando | O que faz |
@@ -6,7 +6,7 @@
 | `/galinha invocar` | Cria a galinha perto de você (se já existir, a antiga some e vem uma nova) e **todos os jogadores** recebem uma Bússola da Galinha. |
 | `/galinha nome <nome>` | Muda o nome. Sempre verde e com a fonte `minecraft:uniform`. |
 
-Por padrão qualquer jogador pode usar. Para restringir a operadores, mude `PERMISSION_LEVEL` para `2` em `GalinhaCommand.java`.
+Por padrão qualquer jogador pode usar. Para restringir a operadores, descomente a linha `.requires(...)` em `GalinhaCommand.java`.
 
 ## Como funciona no jogo
 - **Imortal:** todo dano e toda morte são bloqueados (queda, fogo, afogamento, vazio, `/kill`, jogador no criativo). Se mesmo assim ela sumir (chunk descarregado, outra dimensão), é recriada perto de um jogador em 5 s.
@@ -19,7 +19,7 @@ Por padrão qualquer jogador pode usar. Para restringir a operadores, mude `PERM
 
 ## Instalar (para jogar)
 O mod precisa estar no **cliente e no servidor** (a pose dos braços, a posição da galinha e o duplo espaço rodam no cliente).
-Precisa do Fabric Loader 0.16+ e do Fabric API para 1.21.1.
+Precisa do Fabric Loader 0.18+ e do Fabric API para 1.21.11.
 
 ## Compilar
 O Modrinth só aceita o mod já compilado (um arquivo `.jar`), não o código-fonte. Duas formas de gerar o `.jar`:
@@ -41,7 +41,7 @@ baixe o artefato `galinha-imortal` (é um .zip com o .jar dentro).
 1. Crie o projeto em modrinth.com (tipo **Mod**). Em *Environment*, marque cliente **e** servidor como obrigatórios.
 2. Escolha a licença (o `fabric.mod.json` diz MIT; mantenha igual ou mude os dois).
 3. Em *Versions* → *Create a version*, envie o `galinha-imortal-1.0.0.jar` (o principal, sem `-sources`).
-4. Preencha: número da versão `1.0.0`, loader **Fabric**, versão do jogo **1.21.1**.
+4. Preencha: número da versão `1.0.0`, loader **Fabric**, versão do jogo **1.21.11**.
 5. Dependência: **Fabric API** (obrigatória). O Modrinth costuma detectá-la sozinho a partir do `fabric.mod.json`.
 6. Para lançar uma versão nova, aumente `mod_version` no `gradle.properties` e compile de novo.
 
@@ -56,4 +56,4 @@ Tudo que é numérico está em `CarryConfig.java`: posição e altura da galinha
 - `CarryHandler`: pegar, arremessar, planar (servidor)
 - `client/GalinhaClient`: detecta duplo espaço e cliques, aplica o planeio
 - `mixin/EntityMixin`: coloca a galinha nos braços em vez de na cabeça
-- `mixin/PlayerModelMixin`: pose dos braços
+- `mixin/client/*`: pose dos braços (render state do jogador + modelo humanoide)
