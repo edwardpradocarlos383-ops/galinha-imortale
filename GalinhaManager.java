@@ -239,7 +239,7 @@ public final class GalinhaManager {
         lostTicks = 0;
 
         // Passeia só ao redor do jogador.
-        chicken.restrictTo(nearest.blockPosition(), CarryConfig.WANDER_RADIUS);
+        
 
         float distance = chicken.distanceTo(nearest);
         boolean fellOutOfWorld = chicken.getY() < level.getMinY() - 8;
