@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "galinhaimortal",
+  "version": "${version}",
+  "name": "Galinha Imortal",
+  "description": "Uma galinha imortal que te segue, com bússola para todos, que você pode carregar nos braços, arremessar e usar para planar.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.galinhaimortal.GalinhaMod"],
+    "client": ["com.galinhaimortal.client.GalinhaClient"]
+  },
+  "mixins": ["galinhaimortal.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
