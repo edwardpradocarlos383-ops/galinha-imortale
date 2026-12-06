@@ -10,6 +10,21 @@ base {
     archivesName = project.archives_base_name
 }
 
+// Os arquivos do mod estao soltos na raiz do repositorio (sem src/main/...).
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include '*.java'
+        }
+        resources {
+            srcDirs = ['.']
+            include 'fabric.mod.json'
+            include '*.mixins.json'
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
