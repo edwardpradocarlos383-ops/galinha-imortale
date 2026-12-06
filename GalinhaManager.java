@@ -277,7 +277,7 @@ public final class GalinhaManager {
             return false;
         }
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data != null && data.contains(COMPASS_KEY);
+        return data != null && data.copyTag().contains(COMPASS_KEY);
     }
 
     /** Dá a bússola da galinha ao jogador, se ele ainda não tiver uma. */
